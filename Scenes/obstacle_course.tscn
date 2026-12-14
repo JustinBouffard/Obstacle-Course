@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://eii6a4a481oi" path="res://Materials/light_orange.tres" id="8_pnaww"]
 [ext_resource type="Script" uid="uid://dyoh42jsh2ugp" path="res://Scripts/end_zone.gd" id="9_6j008"]
 [ext_resource type="Material" uid="uid://dcshjkipfspvb" path="res://Materials/gold.tres" id="10_1ofqg"]
+[ext_resource type="PackedScene" uid="uid://bn37vto0ppo0c" path="res://Scenes/swimming_section.tscn" id="11_swim"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_wy65r"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -115,7 +116,7 @@ shape = SubResource("BoxShape3D_kyl1a")
 [node name="WelcomeLabel" type="Label3D" parent="Env/Tutorial" unique_id=1863426743]
 transform = Transform3D(3.0480537, 0, 3.9635043, 0, 5, 0, -3.9635043, 0, 3.0480537, -11.331314, 3.2555623, -8.792419)
 text = "Welcome to the Obstacle Course!
-You will go through 3 sections
+You will go through 4 sections
  DON'T FALL or else you will restart!"
 
 [node name="ControlsLabel" type="Label3D" parent="Env/Tutorial" unique_id=1650105176]
@@ -336,8 +337,11 @@ period = 1.5
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -159.20319, 7.299382, -0.6993046)
 period = 1.4
 
+[node name="SwimmingSection" parent="Env" unique_id=1041856623 instance=ExtResource("11_swim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -218.5, 0, -241.8487)
+
 [node name="End" type="Node3D" parent="Env" unique_id=1868160437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -232.85207, 0, -241.8487)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.5, 1.5, -241.8487)
 
 [node name="EndZone" type="StaticBody3D" parent="Env/End" unique_id=1927338220 node_paths=PackedStringArray("congrats_label") groups=["end_zone"]]
 script = ExtResource("9_6j008")
@@ -358,5 +362,5 @@ modulate = Color(0.85456246, 0, 0.09870645, 1)
 text = "CONGRATULATIONS!!!"
 
 [node name="FighterCharacter" parent="." unique_id=559184022 node_paths=PackedStringArray("spawn_point") instance=ExtResource("2_ey5d4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 83.41249)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2837807, 85.304)
 spawn_point = NodePath("../Env/Tutorial/SpawnPoint")

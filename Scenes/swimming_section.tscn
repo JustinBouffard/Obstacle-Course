@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://bn37vto0ppo0c"]
+
+[ext_resource type="Script" uid="uid://cd3os10swrv3t" path="res://Scripts/swim_area.gd" id="1_water"]
+[ext_resource type="Script" uid="uid://d2p27t1qs5a4t" path="res://Scripts/checkpoint.gd" id="2_checkpoint"]
+[ext_resource type="PackedScene" uid="uid://djswpw5tleg66" path="res://Scenes/dangerous_moving_platform.tscn" id="3_hazard"]
+[ext_resource type="Material" uid="uid://eii6a4a481oi" path="res://Materials/light_orange.tres" id="4_deck"]
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+material = ExtResource("4_deck")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="DeckShape"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxShape3D" id="CheckpointShape"]
+size = Vector3(8, 8, 20)
+
+[sub_resource type="BoxShape3D" id="WaterShape"]
+size = Vector3(60, 10.5, 20)
+
+[sub_resource type="StandardMaterial3D" id="WaterMaterial"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.06, 0.62, 0.78, 0.38)
+roughness = 0.25
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = SubResource("WaterMaterial")
+size = Vector2(60, 20)
+
+[sub_resource type="StandardMaterial3D" id="PoolMaterial"]
+albedo_color = Color(0.06, 0.3, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="PoolFloorMesh"]
+material = SubResource("PoolMaterial")
+size = Vector3(60, 1, 22)
+
+[sub_resource type="BoxShape3D" id="PoolFloorShape"]
+size = Vector3(60, 1, 22)
+
+[sub_resource type="BoxMesh" id="SideMesh"]
+material = SubResource("PoolMaterial")
+size = Vector3(60, 14, 1)
+
+[sub_resource type="BoxShape3D" id="SideShape"]
+size = Vector3(60, 14, 1)
+
+[sub_resource type="BoxMesh" id="EndWallMesh"]
+material = SubResource("PoolMaterial")
+size = Vector3(1, 9.5, 22)
+
+[sub_resource type="BoxShape3D" id="EndWallShape"]
+size = Vector3(1, 9.5, 22)
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.98, 0.67, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="BaffleMesh"]
+material = SubResource("WallMaterial")
+size = Vector3(1, 14, 13)
+
+[sub_resource type="BoxShape3D" id="BaffleShape"]
+size = Vector3(1, 14, 13)
+
+[node name="SwimmingSection" type="Node3D" unique_id=663965350]
+
+[node name="EntryDeck" type="StaticBody3D" parent="." unique_id=1230752616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EntryDeck" unique_id=160550693]
+mesh = SubResource("DeckMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="EntryDeck" unique_id=165904966]
+shape = SubResource("DeckShape")
+
+[node name="Instructions" type="Label3D" parent="." unique_id=150388596]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -6, 6, 0)
+pixel_size = 0.025
+text = "SWIMMING COURSE
+WASD: Swim     Space: Rise
+Ctrl: Dive     Release to rise
+Weave through the gaps and avoid red obstacles."
+
+[node name="CheckpointSpawn" type="Marker3D" parent="." unique_id=1680122055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.9, 0)
+
+[node name="Checkpoint" type="Area3D" parent="." unique_id=1817501236 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("2_checkpoint")
+spawn_point = NodePath("../CheckpointSpawn")
+
+[node name="Collision" type="CollisionShape3D" parent="Checkpoint" unique_id=211097249]
+shape = SubResource("CheckpointShape")
+
+[node name="Water" type="Area3D" parent="." unique_id=1851100643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, -2.75, 0)
+script = ExtResource("1_water")
+
+[node name="Collision" type="CollisionShape3D" parent="Water" unique_id=1609184050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1659393, 0)
+shape = SubResource("WaterShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Water" unique_id=2005290271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.25, 0)
+mesh = SubResource("WaterMesh")
+
+[node name="PoolFloor" type="StaticBody3D" parent="." unique_id=904255661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, -8.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PoolFloor" unique_id=2019543582]
+mesh = SubResource("PoolFloorMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="PoolFloor" unique_id=67437476]
+shape = SubResource("PoolFloorShape")
+
+[node name="Side1" type="StaticBody3D" parent="." unique_id=1786345151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, -1.5, -10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Side1" unique_id=749870358]
+mesh = SubResource("SideMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Side1" unique_id=563948945]
+shape = SubResource("SideShape")
+
+[node name="Side2" type="StaticBody3D" parent="." unique_id=1034792370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, -1.5, 10.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Side2" unique_id=1851312365]
+mesh = SubResource("SideMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Side2" unique_id=507050277]
+shape = SubResource("SideShape")
+
+[node name="EndWall" type="StaticBody3D" parent="."]
+position = Vector3(-68.5, -3.75, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="EndWall"]
+mesh = SubResource("EndWallMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="EndWall"]
+shape = SubResource("EndWallShape")
+
+[node name="Baffle1" type="StaticBody3D" parent="." unique_id=1161530807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, -1.5, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Baffle1" unique_id=1670629520]
+mesh = SubResource("BaffleMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Baffle1" unique_id=626282261]
+shape = SubResource("BaffleShape")
+
+[node name="Baffle2" type="StaticBody3D" parent="." unique_id=485167656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, -1.5, 3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Baffle2" unique_id=1920141531]
+mesh = SubResource("BaffleMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Baffle2" unique_id=1769818117]
+shape = SubResource("BaffleShape")
+
+[node name="Baffle3" type="StaticBody3D" parent="." unique_id=1565725133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47, -1.5, -3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Baffle3" unique_id=498012534]
+mesh = SubResource("BaffleMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Baffle3" unique_id=726666685]
+shape = SubResource("BaffleShape")
+
+[node name="Baffle4" type="StaticBody3D" parent="." unique_id=1786364045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, -1.5, 3.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Baffle4" unique_id=2061313875]
+mesh = SubResource("BaffleMesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Baffle4" unique_id=1556852197]
+shape = SubResource("BaffleShape")
+
+[node name="MovingHazard1" parent="." unique_id=633638138 instance=ExtResource("3_hazard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 1, -7)
+direction = Vector3(0, 0, 1)
+distance = 14.0
+speed = 2.0
+
+[node name="MovingHazard2" parent="." unique_id=2128762153 instance=ExtResource("3_hazard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 1, 7)
+distance = 14.0
+speed = 2.0
